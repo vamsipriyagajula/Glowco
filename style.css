@@ -1,0 +1,859 @@
+:root {
+    --bg: #f9fbf9;
+    --accent: #6b8e23; /* Sage Green */
+    --text: #2c3e50;
+    --card: #ffffff;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+header { padding: 40px 0; }
+#needs-highlight { color: #3498db; font-weight: bold; }
+
+/* Signals Gallery */
+.signals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.signal-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.signal-card:hover { transform: translateY(-5px); }
+
+.icon-circle {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Medicine Companion */
+.med-card {
+    background: #eef2f3;
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pill-tag {
+    font-size: 0.7rem;
+    background: #3498db;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+.status-btn {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.status-btn.taken {
+    background: #6b8e23;
+    color: white;
+    border-color: #6b8e23;
+}
+
+/* Overlay/Modal */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    width: 80%;
+    max-width: 400px;
+}
+/* Mood Sync Styles */
+.mood-options {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.mood-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1.5px solid var(--accent);
+    background: transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.mood-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Breathing Animation */
+.breath-container {
+    text-align: center;
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.lungs-wrapper {
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.lungs {
+    width: 60px;
+    height: 60px;
+    background: rgba(107, 142, 35, 0.3); /* Sage Green */
+    border-radius: 50%;
+    position: relative;
+}
+
+/* The actual "Lung" movement */
+.lungs.breathing {
+    animation: breatheAction 12s infinite ease-in-out;
+}
+
+@keyframes breatheAction {
+    0%, 100% { transform: scale(1); background: rgba(107, 142, 35, 0.3); } /* Start */
+    33% { transform: scale(2.5); background: rgba(107, 142, 35, 0.6); } /* Inhale */
+    66% { transform: scale(2.5); background: rgba(107, 142, 35, 0.6); } /* Hold */
+}
+
+#breath-instruction {
+    font-weight: bold;
+    color: var(--accent);
+    height: 24px;
+}
+
+.close-btn {
+    margin-top: 20px;
+    background: #eee;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.health-input {
+    width: 100%;
+    padding: 15px;
+    margin: 20px 0;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.health-input:focus {
+    border-color: var(--accent);
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* Emergency Styles */
+.emergency-awareness {
+    background: #fff5f5;
+    border-left: 5px solid #d9534f;
+    padding: 20px;
+    border-radius: 0 15px 15px 0;
+    margin-top: 40px;
+}
+
+.emergency-item {
+    margin: 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #fabebc;
+}
+
+.emergency-item strong {
+    color: #c9302c;
+    display: block;
+}
+/* Environmental Sync */
+.env-grid { display: flex; flex-direction: column; gap: 10px; }
+.env-card { 
+    display: flex; gap: 15px; background: #fff; padding: 15px; 
+    border-radius: 12px; align-items: center; border: 1px solid #eee;
+}
+.env-icon { font-size: 1.5rem; }
+
+/* Habit Stack */
+.habit-item { 
+    margin: 10px 0; display: flex; align-items: center; gap: 10px; 
+    font-size: 0.95rem; background: #fff; padding: 10px; border-radius: 8px;
+}
+
+/* Fatigue Meter */
+.fatigue-meter {
+    width: 100%; height: 12px; background: #eee; border-radius: 10px; overflow: hidden; margin: 10px 0;
+}
+.fatigue-fill {
+    height: 100%; width: 5%; background: #2ecc71; transition: width 1s, background 0.3s;
+}
+.signals-grid {
+    display: grid;
+    /* This creates a flexible layout that fits as many cards as possible per row */
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.signal-card {
+    background: var(--card);
+    padding: 15px 10px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.signal-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    background: #f0f4e8; /* Light sage tint on hover */
+}
+
+.signal-card span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: block;
+    margin-top: 8px;
+    color: #555;
+}
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.filter-btn {
+    padding: 6px 15px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+.options-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.quiz-option-btn {
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.quiz-option-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateX(5px);
+}
+
+.result-section {
+    background: #f0f4e8;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.result-section strong {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+.signal-card {
+    /* ... existing styles ... */
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+/* Dynamic themes based on time */
+body.circadian-morning { background-color: #fffaf0; border-top: 8px solid #ffd700; }
+body.circadian-afternoon { background-color: #f0f8ff; border-top: 8px solid #87ceeb; }
+body.circadian-evening { background-color: #1a1a2e; color: #e0e0e0; }
+body.circadian-evening .signal-card { background: #16213e; color: white; border: 1px solid #0f3460; }
+.ghost-blur {
+    filter: blur(8px);
+    transition: filter 0.3s ease;
+}
+.body-silhouette {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    background: #eee;
+    margin: 0 auto;
+    border-radius: 100px 100px 20px 20px;
+}
+.body-point {
+    position: absolute;
+    padding: 5px 10px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 10px;
+    cursor: pointer;
+}
+.head { top: 10%; left: 50%; transform: translateX(-50%); }
+.chest { top: 35%; left: 50%; transform: translateX(-50%); }
+.hands { top: 50%; left: -10%; }
+/* The Toggle Button Style */
+.ghost-toggle {
+    padding: 8px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.ghost-toggle:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* The Privacy Blur Effect */
+.ghost-blur {
+    filter: blur(8px) !important;
+    pointer-events: none; /* Prevents clicking while blurred */
+    user-select: none;    /* Prevents highlighting text */
+    transition: filter 0.3s ease;
+}
+.human-map-container {
+    position: relative;
+    width: 250px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.silhouette-svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.05));
+}
+
+.map-point {
+    position: absolute;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.2s, background 0.2s;
+}
+
+.map-point:hover {
+    transform: scale(1.1);
+    background: #556b2f; /* Darker sage */
+}
+
+/* Precise positioning over the SVG silhouette */
+.point-head { top: 15%; left: 50%; transform: translateX(-50%); }
+.point-chest { top: 35%; left: 50%; transform: translateX(-50%); }
+.point-hands { top: 52%; left: 20%; } /* Positioned near the left hand */
+.remedy-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 15px;
+    scrollbar-width: none; /* Hides scrollbar for Firefox */
+}
+
+.remedy-scroll::-webkit-scrollbar {
+    display: none; /* Hides scrollbar for Chrome/Safari */
+}
+
+.remedy-card {
+    min-width: 220px;
+    background: #ffffff;
+    border: 1px dashed var(--accent); /* A "recipe" or "apothecary" look */
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.remedy-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.remedy-card h4 {
+    margin: 10px 0;
+    color: #333;
+}
+
+.remedy-card p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #666;
+}
+.phase-selector {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.phase-btn {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #ffccd5;
+    background: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.phase-btn.active-phase {
+    background: #ff8fa3;
+    color: white;
+    border-color: #ff8fa3;
+}
+
+.phase-card {
+    background: #fff0f3;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #ffccd5;
+}
+
+#phase-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+.phase-details {
+    text-align: left;
+    margin-top: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.detail-item { margin-bottom: 8px; font-size: 0.9rem; }
+.detail-item strong { color: #ff4d6d; }
+.girl-health-section {
+    border-left: 5px solid #ff8fa3; /* A soft pink accent bar */
+}
+.phase-selector {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.phase-btn {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #ffccd5;
+    background: white;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.phase-btn.active-phase {
+    background: #ff8fa3;
+    color: white;
+    border-color: #ff8fa3;
+}
+
+.phase-card {
+    background: #fff0f3;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #ffccd5;
+}
+
+#phase-icon { font-size: 2.5rem; margin-bottom: 10px; }
+
+.phase-details {
+    text-align: left;
+    margin-top: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.detail-item { margin-bottom: 8px; font-size: 0.9rem; }
+.detail-item strong { color: #ff4d6d; }
+/* Remedy Modal Styling */
+.remedy-modal {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+.remedy-img-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+#rem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.remedy-text-content {
+    padding: 25px;
+}
+
+.animate-in {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.rem-recipe, .rem-science {
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.rem-recipe strong { color: var(--accent); }
+/* Loading Spinner */
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--accent); /* Matches your Sage Green */
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: -15px 0 0 -15px;
+    display: none; /* Hidden by default */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Smooth Fade-In for the Image */
+#rem-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.6s ease-in-out, transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.img-loaded {
+    opacity: 1 !important;
+}
+.breath-circle {
+    width: 100px;
+    height: 100px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: breathe 16s infinite ease-in-out;
+}
+
+@keyframes breathe {
+    0%, 100%, 25% { transform: scale(1); } /* Inhale 4s */
+    25%, 50% { transform: scale(1.5); }    /* Hold 4s */
+    50%, 75% { transform: scale(1); }      /* Exhale 4s */
+}
+.weather-impact {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+#temp-display {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--accent);
+    display: block;
+}
+
+#weather-desc {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+#weather-suggestion {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #444;
+}
+#needs-highlight {
+    color: var(--accent); /* Your Sage Green */
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: all 0.3s ease;
+}
+
+#needs-highlight:hover {
+    background: rgba(var(--accent-rgb), 0.1);
+    cursor: pointer;
+}
+.vibe-zone {
+    text-align: center;
+    margin: 10px 0;
+}
+
+.vibe-btn {
+    background: #fff;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.vibe-btn:hover {
+    background: var(--accent);
+    color: white;
+    transform: scale(1.05);
+}
+
+.joke-bubble {
+    background: #333;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    max-width: 80%;
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.cheesy-text {
+    font-size: 1.2rem; /* Larger font */
+    font-weight: 500;
+    color: #ff4757; /* A vibrant 'Zomato-style' red/pink or use your Sage Green */
+    margin-top: 8px;
+    font-style: italic;
+    
+    /* Animation: Makes the text fade in and slide up slightly */
+    animation: slideUpFade 0.8s ease-out forwards;
+    
+    /* Optional: Soft text shadow for pop */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Make sure your name highlight is nice and bold too */
+#user-display-name {
+    color: var(--accent);
+    text-transform: capitalize;
+}
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.streak-badge {
+    background: #fff3cd;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border: 1px solid #ffeeba;
+    transition: transform 0.3s ease;
+}
+
+/* The "Celebration" Pulse */
+.pulse-animation {
+    transform: scale(1.2);
+    background: #ffcc00;
+    color: #000;
+}
+
+/* Smooth exit for the nudge bar if you want to dismiss it */
+.nudge {
+    transition: all 0.5s ease;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.beauty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.beauty-card {
+    background: #fffafa; /* Rose white */
+    border: 1px solid #ffe4e1;
+    border-radius: 15px;
+    padding: 15px 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.beauty-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.3);
+    border-color: #ffb6c1;
+}
+
+.beauty-icon {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.tip-box {
+    background: #fdf2f2;
+    padding: 15px;
+    border-left: 4px solid #ffb6c1;
+    border-radius: 8px;
+    min-height: 80px;
+    transition: opacity 0.3s ease;
+}
+.brand-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #2d3436; /* Dark slate color */
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    /* This creates the 'Glow' effect */
+    text-shadow: 0 0 15px rgba(108, 92, 231, 0.3); 
+}
+
+.brand-logo span {
+    color: #6c5ce7; /* A nice purple accent */
+    font-size: 2.2rem;
+    /* Makes the dot blink slightly */
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+#greeting small {
+    background: rgba(108, 92, 231, 0.1); /* Very light purple tint */
+    padding: 4px 10px;
+    border-radius: 20px;
+    border-left: 3px solid #6c5ce7; /* The "Zomato" accent bar */
+    display: inline-block;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

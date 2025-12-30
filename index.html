@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Health Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="brand-container">
+        <h1 class="brand-logo">Glow-Co<span>.</span></h1>
+    </div>
+    <div class="user-greeting">
+        <h2 id="greeting">Welcome, <span id="user-display-name">v</span>!</h2>
+        </div>
+    </header>
+    <header>
+    
+    <div class="header-controls">
+        <div id="streak-counter" class="streak-badge">🔥 Streak: 0</div>
+        <button class="ghost-toggle" onclick="toggleGhostMode()">👻 Toggle Privacy</button>
+    </div>
+</header>
+
+<div id="nudge-bar" class="nudge">
+    <span id="nudge-text">💧 Your body hasn’t seen water in a while.</span>
+</div>
+<section class="vibe-zone">
+
+    <button class="vibe-btn" onclick="getCheesyJoke()">✨ Vibe Check</button>
+    <div id="joke-popup" class="joke-bubble" style="display:none;"></div>
+</section>
+
+    <main>
+      <div class="search-container">
+    <input type="text" id="signalSearch" onkeyup="filterSignals()" placeholder="Search symptoms (e.g. 'nails', 'eyes')...">
+</div>
+
+      <section class="module">
+    <h3>Body Signals Gallery</h3>
+    <p class="subtitle">Click a signal to decode what your body is whispering.</p>
+    
+    <div class="signals-grid">
+    <div class="signal-card" data-category="face" onclick="openSignal('Dry Lips')">
+        <div class="icon-circle">👄</div>
+        <span>Dry Lips</span>
+    </div>
+    <div class="signal-card" data-category="face" onclick="openSignal('Dark Circles')">
+        <div class="icon-circle">👁️</div>
+        <span>Dark Circles</span>
+    </div>
+    <div class="signal-card" data-category="face" onclick="openSignal('Yellowish Eyes')">
+        <div class="icon-circle">🟡</div>
+        <span>Yellowish Eyes</span>
+    </div>
+    <div class="signal-card" data-category="face" onclick="openSignal('Pale Tongue')">
+        <div class="icon-circle">👅</div>
+        <span>Pale Tongue</span>
+    </div>
+
+    <div class="signal-card" data-category="hands" onclick="openSignal('Brittle Nails')">
+        <div class="icon-circle">💅</div>
+        <span>Brittle Nails</span>
+    </div>
+    <div class="signal-card" data-category="hands" onclick="openSignal('White Nail Spots')">
+        <div class="icon-circle">⚪</div>
+        <span>White Nail Spots</span>
+    </div>
+    <div class="signal-card" data-category="hands" onclick="openSignal('Cold Hands')">
+        <div class="icon-circle">🧤</div>
+        <span>Cold Hands</span>
+    </div>
+
+    <div class="signal-card" data-category="energy" onclick="openSignal('Eye/Muscle Twitch')">
+    <div class="icon-circle">⚡</div>
+    <span>Eye/Muscle Twitch</span>
+</div>
+</div>
+</section>
+<div class="filter-bar">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Face</button>
+    <button class="filter-btn">Hands</button>
+    <button class="filter-btn">Energy</button>
+</div>
+        <section class="module mood-sync">
+    <h3>How is your heart feeling?</h3>
+    <div class="mood-options">
+        <button class="mood-btn" onclick="startSync('Anxious')">Anxious</button>
+        <button class="mood-btn" onclick="startSync('Tired')">Tired</button>
+        <button class="mood-btn" onclick="startSync('Overwhelmed')">Overwhelmed</button>
+    </div>
+
+    <div id="breath-container" class="breath-container" style="display: none;">
+        <div class="lungs-wrapper">
+            <div id="lungs" class="lungs"></div>
+        </div>
+        <p id="breath-instruction">Prepare to breathe...</p>
+        <button class="close-btn" onclick="stopSync()">End Session</button>
+    </div>
+</section>
+<div id="login-modal" class="overlay" style="display: flex;">
+    <div class="modal">
+        <h2>Identify Yourself</h2>
+        <p>Your health data is local and private.</p>
+        <input type="text" id="username-input" placeholder="Enter your name..." class="health-input">
+        <button class="primary-btn" onclick="handleLogin()">Enter Sanctuary</button>
+    </div>
+</div>
+
+
+<section class="module reset-zone">
+    <h3>Instant System Reset</h3>
+    <p class="subtitle">Pick a physical "Off-Switch" for stress:</p>
+    <div class="reset-options">
+        <button class="reset-btn" onclick="triggerReset('hum')">🔊 Humming (Vibration)</button>
+        <button class="reset-btn" onclick="triggerReset('cold')">❄️ Cold Splash (Dive Reflex)</button>
+    </div>
+    <div id="reset-instruction" class="instruction-popup" style="display:none;"></div>
+</section>
+<section class="module">
+    <h3>Where is the tension?</h3>
+    <div class="human-map-container">
+        <svg viewBox="0 0 200 400" class="silhouette-svg">
+            <path d="M100,20 c15,0 20,15 20,30 s-5,30 -20,30 s-20,-15 -20,-30 s5,-30 20,-30 M100,85 c-20,0 -40,10 -50,30 c-10,20 -15,80 -10,100 s10,10 15,5 s5,-60 5,-60 l5,120 v100 h20 v-80 h10 v80 h20 v-100 l5,-120 s0,55 5,60 s10,10 15,5 s0,-80 -10,-100 c-10,-20 -30,-30 -50,-30" fill="#e0e0e0"/>
+        </svg>
+
+        <button class="map-point point-head" onclick="openSignal('Dark Circles')">Head</button>
+        <button class="map-point point-chest" onclick="startSync('Anxious')">Chest</button>
+        <button class="map-point point-hands" onclick="openSignal('Cold Hands')">Hands</button>
+    </div>
+</section>
+</section>
+
+        <section class="module">
+            <h3>Medicine Companion</h3>
+            <div class="med-card">
+                <div class="med-info">
+                    <span class="pill-tag">Blue Pill</span>
+                    <h4>Vitamin D3</h4>
+                    <p>Works best with healthy fats (like nuts).</p>
+                </div>
+                <button class="status-btn" id="medBtn" onclick="toggleMed()">Mark as Taken</button>
+            </div>
+        </section>
+       
+<section class="module">
+    <h3>Kitchen Pharmacy</h3>
+    <p class="subtitle">Natural solutions with a professional touch.</p>
+    <div class="remedy-scroll"></div>
+        <div class="remedy-card" onclick="openRemedy('Sore Throat', '🍯 Warm water + 1 tsp Honey + pinch of Turmeric.', 'Turmeric is a natural antibiotic, while honey creates a protective barrier on the throat.', 'data:image/webp;base64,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')">
+    
+            <div class="remedy-icon">🍯</div>
+            <h4>Sore Throat</h4>
+        </div>
+        
+        <div class="remedy-card" onclick="openRemedy('Head Tension', '🌿 Peppermint oil on temples.', 'Menthol increases blood flow and provides a cooling sensation that dulls pain.', 'https://th.bing.com/th/id/OIP.JLvKnfMdeCicQ6-lPjdexwHaFj?w=225&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3')">
+       <div class="remedy-icon ">🌿</div>
+          <h4>Head Tension</h4>
+       </div>
+
+
+        <div class="remedy-card" onclick="openRemedy('Indigestion', '🍵 Fresh Ginger & Lemon tea.', 'Gingerol in ginger speeds up stomach emptying to reduce that heavy feeling.', 'https://images.unsplash.com/photo-1514733670139-4d87a1941d55?auto=format&fit=crop&w=500')">
+            <div class="remedy-icon">🍵</div>
+            <h4>Indigestion</h4>
+        </div>
+
+        <div class="remedy-card" onclick="openRemedy('Skin Heat', '🌵 Chilled Aloe Vera gel.', 'Aloe contains aloin, which inhibits inflammation and repairs skin cells.', 'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=500')">
+            <div class="remedy-icon">🌵</div>
+            <h4>Skin Heat</h4>
+        </div>
+
+        <div class="remedy-card" onclick="openRemedy('Eye Fatigue', '🥒 Cold Cucumber Compress.', 'High water content and caffeic acid reduce swelling and puffiness.', 'https://tse4.mm.bing.net/th/id/OIP.XMkWaMXZ1gkN18xXUZnhHQHaHa?w=1024&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3')">
+            <div class="remedy-icon">🥒</div>
+            <h4>Eye Fatigue</h4>
+        </div>
+    </div>
+</section>
+
+<div id="remedy-overlay" class="overlay" onclick="closeRemedy(event)">
+    <div class="remedy-modal animate-in">
+        <div class="remedy-img-container">
+            <div id="rem-loader" class="loader"></div>
+            <img id="rem-img" src="" alt="Remedy Visual" style="opacity: 0;">
+        </div>
+        <div class="remedy-text-content">
+            <h2 id="rem-title"></h2>
+            <div class="rem-recipe">
+                <strong>The Mix:</strong>
+                <p id="rem-recipe-text"></p>
+            </div>
+            <div class="rem-science">
+                <strong>Why it works:</strong>
+                <p id="rem-science-text"></p>
+            </div>
+            <button class="primary-btn" onclick="document.getElementById('remedy-overlay').style.display='none'">Got it</button>
+        </div>
+    </div>
+</div>
+<section class="module nudge-zone">
+    <div class="nudge-card">
+        <h4>👁️ Eye Care Timer</h4>
+        <p id="timer-text">Ready to protect your focus?</p>
+        <button class="secondary-btn" onclick="startNudgeTimer()">Start 20-min Nudge</button>
+    </div>
+</section>
+<section class="module">
+    <h3>Mood-Food Matcher</h3>
+    <div class="mood-grid">
+        <button class="mood-pill" onclick="matchFood('Stressed')">Stressed</button>
+        <button class="mood-pill" onclick="matchFood('Low Energy')">Low Energy</button>
+        <button class="mood-pill" onclick="matchFood('Anxious')">Anxious</button>
+    </div>
+    <div id="match-result" class="match-box" style="display:none;"></div>
+</section>
+
+<section class="module period-health">
+    <h3>Cycle Sanctuary:GIRL HEALTH</h3>
+    <p class="subtitle">Sync your lifestyle with your inner rhythm.</p>
+    
+    <div class="phase-selector">
+        <button class="phase-btn" onclick="showPhase('menstrual')">Menstrual</button>
+        <button class="phase-btn" onclick="showPhase('follicular')">Follicular</button>
+        <button class="phase-btn" onclick="showPhase('ovulatory')">Ovulatory</button>
+        <button class="phase-btn" onclick="showPhase('luteal')">Luteal</button>
+    </div>
+
+    <div id="phase-display" class="phase-card">
+        <div id="phase-icon">🩸</div>
+        <h4 id="phase-name">Select your current phase</h4>
+        <p id="phase-desc">Click a button above to see how to support your body today.</p>
+        
+        <div class="phase-details" id="phase-details" style="display:none;">
+            <div class="detail-item"><strong>🥗 Eat:</strong> <span id="phase-diet"></span></div>
+            <div class="detail-item"><strong>🧘 Move:</strong> <span id="phase-move"></span></div>
+            <div class="detail-item"><strong>💡 Remedy:</strong> <span id="phase-remedy"></span></div>
+        </div>
+    </div>
+</section>
+        <section class="module emergency-awareness">
+    <h3 style="color: #d9534f;">⚠️ Don't Ignore These</h3>
+    <p class="subtitle">If you see these signals, seek professional help immediately.</p>
+    
+    <div class="emergency-list">
+        <div class="emergency-item">
+            <strong>Sudden Vision Blur</strong>
+            <p>Could indicate blood pressure spikes.</p>
+        </div>
+        <div class="emergency-item">
+            <strong>Persistent Chest Pressure</strong>
+            <p>Never assume it is just "heartburn".</p>
+        </div>
+        <div class="emergency-item">
+            <strong>Unexplained Sharp Pain</strong>
+            <p>Your body's highest volume alarm.</p>
+        </div>
+    </div>
+</section>
+<section class="module weather-impact">
+    <div id="weather-container">
+        <span id="temp-display">--°C</span>
+        <span id="weather-desc">Detecting Climate...</span>
+        <p id="weather-suggestion">Analyzing environmental impact on your body...</p>
+        
+        <button class="ghost-toggle" onclick="fetchWeather()" style="margin-top:10px; font-size: 0.7rem;">🔄 Refresh Climate</button>
+    </div>
+</section>
+</section>
+<section class="module habit-stack">
+    <h3>Micro-Wins for Today</h3>
+    <div class="habit-item">
+        <input type="checkbox" id="habit1">
+        <label for="habit1">Look 20ft away for 20 seconds (Eye Relief)</label>
+    </div>
+    <div class="habit-item">
+        <input type="checkbox" id="habit2">
+        <label for="habit2">Stand up and stretch for 1 minute</label>
+    </div>
+    <div class="habit-item">
+        <input type="checkbox" id="habit3">
+        <label for="habit3">Take 3 deep, intentional breaths</label>
+    </div>
+</section>
+<section class="module screen-fatigue">
+   
+    <h3>Eye Fatigue Tracker</h3>
+    <div id="fatigue-container" style="background: #eee; border-radius: 10px; height: 10px;">
+        <div id="fatigue-fill" style="width: 0%; height: 100%; transition: width 0.5s;"></div>
+    </div>
+    <p id="fatigue-status">Eyes feeling fresh!</p>
+    
+    <button onclick="resetFatigue()" class="vibe-btn" style="background: #6c5ce7; margin-top: 10px;">
+        👁️ Just Blinked!
+    </button>
+</div>
+    
+</section>
+        
+    </main>
+    
+
+    <div id="overlay" class="overlay">
+    <div class="modal" id="modal-content">
+        <div id="quiz-container">
+            <h2 id="modal-title">Checking Signal...</h2>
+            <p id="modal-question"></p>
+            <div id="options-container" class="options-vertical"></div>
+        </div>
+        
+        <div id="results-container" style="display: none;">
+            <h2 id="result-title">Recommendation</h2>
+            <div class="result-section">
+                <strong>💡 Tip:</strong> <span id="res-tip"></span>
+            </div>
+            <div class="result-section">
+                <strong>🥗 Diet:</strong> <span id="res-diet"></span>
+            </div>
+            <div class="result-section">
+                <strong>🛒 Helpful Products:</strong> <span id="res-products"></span>
+            </div>
+            <button class="primary-btn" onclick="closeOverlay()" style="margin-top:20px;">Got it, thanks!</button>
+        </div>
+    </div>
+</div>
+<section class="module beauty-zone">
+    <h3>✨ Skin & Glow Radar</h3>
+    <p class="subtitle">External beauty is an internal reflection.</p>
+    
+    <div class="beauty-grid">
+        <div class="beauty-card" onclick="openBeauty('Dull Skin', '🍎 Vitamin C + 💧 Extra Water', 'Dullness usually means your cells are holding onto toxins. Hydration flushes them out.')">
+            <div class="beauty-icon">✨</div>
+            <span>Dullness</span>
+        </div>
+        <div class="beauty-card" onclick="openBeauty('Puffy Face', '🧊 Cold Compress + ☕ Less Salt', 'Sodium retains water under the skin. A cold splash triggers lymphatic drainage.')">
+            <div class="beauty-icon">🧊</div>
+            <span>Puffiness</span>
+        </div>
+        <div class="beauty-card" onclick="openBeauty('Chapped Lips', '🍯 Honey Mask + 🥥 Coconut Oil', 'Lips lack oil glands. Honey acts as a humectant to pull moisture in.')">
+            <div class="beauty-icon">👄</div>
+            <span>Chapped Lips</span>
+        </div>
+    </div>
+
+    <div id="beauty-tip-display" class="tip-box">
+        <strong>Beauty Secret:</strong> Click a card above to reveal!
+    </div>
+</section>
+
+    <script src="script.js"></script>
+</body>
+</html>
